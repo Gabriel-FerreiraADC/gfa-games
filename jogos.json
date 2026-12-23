@@ -1,0 +1,4 @@
+{
+  "_como_usar": "Quando um jogo for publicado para todos na Play Store (producao), coloque o id dele em publicados. Os 5 apps leem este arquivo e trocam 'Em breve' por 'Jogar'. Ids: block, potion, orbit, neon, velha",
+  "publicados": []
+}
