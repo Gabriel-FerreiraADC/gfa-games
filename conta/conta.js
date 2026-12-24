@@ -88,7 +88,7 @@
   function entrar(s, rotulo) {
     if (!s || !s.access_token || !s.refresh_token) return null;
     if (!android) { encerra(s); return null; }
-    return no('a', rotulo || t.entrar, { className: 'bt', href: `${JOGO}#access_token=${encodeURIComponent(s.access_token)}&refresh_token=${encodeURIComponent(s.refresh_token)}&type=signup` });
+    return no('a', rotulo || t.entrar, { className: 'bt', href: `${JOGO}#${new URLSearchParams({ access_token: s.access_token, refresh_token: s.refresh_token, expires_in: s.expires_in || 3600, token_type: 'bearer', type: 'signup' })}` });
   }
   const pronto = (titulo, cel, pc, dica, s, rotulo) => { const b = entrar(s, rotulo); mostra(no('h1', titulo), no('p', b ? cel : pc), b, b && no('p', dica, { className: 'dica' })); };
 
